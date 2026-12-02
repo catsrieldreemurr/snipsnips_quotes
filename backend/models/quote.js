@@ -3,7 +3,7 @@ const Sequelize = require("sequelize");
 const sequelize = require("../util/db");
 
 const Quote = sequelize.define("quote", {
-  id: {
+  quoteid: {
     type: Sequelize.INTEGER,
     autoIncrement: true, 
     allowNull: false, 
@@ -14,6 +14,15 @@ const Quote = sequelize.define("quote", {
   }, 
   publishDate: {
     type: Sequelize.DATE
+  },
+  userId: {
+    type: Sequelize.TEXT
+  },
+  submitterUsername: {
+    type: Sequelize.TEXT
+  },
+  quotedUsername: {
+    type: Sequelize.TEXT
   }
 })
 
