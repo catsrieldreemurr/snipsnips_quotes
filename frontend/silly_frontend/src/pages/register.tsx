@@ -19,7 +19,7 @@ export default function RegisterScreen(){
 
     async function SubmitFunction(){
       try{
-          const res = await fetch("http://localhost:3000/api_v1/postCreateUser", {
+          const res = await fetch("http://localhost:3000/api_v1/users/postCreateUser", {
               method: "POST",
               headers: {
                   'Content-Type': 'application/json',

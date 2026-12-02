@@ -16,6 +16,8 @@ export default function Navbar(){
         <NavbarLinks href="/" icon={<Calendar/>}>Quote of the Day</NavbarLinks>
         <NavbarLinks href="/" icon={<Book/>}>All Quotes</NavbarLinks>
         <NavbarLinks href="/" icon={<Award/>}>Leaderboards</NavbarLinks>
+        <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
+        <NavbarLinks href="/" icon={<LockOpen/>}>Log in</NavbarLinks>
       
 
       </div>
