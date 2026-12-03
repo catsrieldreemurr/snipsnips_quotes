@@ -1,65 +1,62 @@
-const bcrypt = require("bcryptjs")
-const userModel = require("../models/user")
-const jwt = require("jsonwebtoken")
+const bcrypt = require("bcryptjs");
+const userModel = require("../models/user");
+const jwt = require("jsonwebtoken");
 
-const { validationResult } = require('express-validator');
+const { validationResult } = require("express-validator");
 
 exports.postCreateUser = async (req, res, next) => {
   const result = validationResult(req);
 
-  if(!result.isEmpty()){
+  if (!result.isEmpty()) {
     return res.status(400).json({
-      "failed": true,
-      "errorMessage": result.array()[0].msg
-    })
+      failed: true,
+      errorMessage: result.array()[0].msg,
+    });
   }
-    try{
-        const pass = req.body.password
-        const name = req.body.username
+  try {
+    const pass = req.body.password;
+    const name = req.body.username;
 
-        if(name.length > 20){
-          console.log(`Name is too long: ${name} (Length: ${name.length})`)
-          return res.status(422).json({
-            "failed": true,
-            "errorMessage": "Usernames must be 20 Characters or Less."
-          })
-        }
-
-        const userExists = await userModel.findOne({
-          where: {
-            userName: name
-          }
-        })
-
-        if(userExists === null){
-          const salted = await bcrypt.hash(pass, 10)
-          const user = await userModel.create({
-              userName: name,
-              passwordHash: salted, 
-              role: 'unverified'
-          })
-          user.save();
-          res.status(201).json({
-              "success": `Succesfully created the user!`
-          })
-        }
-        else {
-          console.log("Existing User Found.")
-
-          res.status(409).json({
-            "failed": true, 
-            "errorMessage": "This Username Already Exists. Please try again"
-          })
-        } 
-    } 
-    catch(err) {
-        res.status(500).json({
-            "failed": true,
-            "errorMessage": err.message
-        })
+    if (name.length > 20) {
+      console.log(`Name is too long: ${name} (Length: ${name.length})`);
+      return res.status(422).json({
+        failed: true,
+        errorMessage: "Usernames must be 20 Characters or Less.",
+      });
     }
-    
-}
+
+    const userExists = await userModel.findOne({
+      where: {
+        userName: name,
+      },
+    });
+
+    if (userExists === null) {
+      const salted = await bcrypt.hash(pass, 10);
+      const user = await userModel.create({
+        userName: name,
+        passwordHash: salted,
+        role: "unverified",
+      });
+      await user.save();
+      res.status(201).json({
+        success: `Succesfully created the user!`,
+      });
+    } else {
+      console.log("Existing User Found.");
+
+      res.status(409).json({
+        failed: true,
+        errorMessage: "This Username Already Exists. Please try again",
+      });
+    }
+  } catch (err) {
+    res.status(500).json({
+      failed: true,
+      errorMessage: err.message,
+    });
+  }
+};
 
 exports.postLoginUser = async (req, res, next) => {
   const username = req.body.username;
@@ -67,44 +64,43 @@ exports.postLoginUser = async (req, res, next) => {
 
   console.log(username);
 
-  const user = await userModel.findOne({where: { userName: username }});
+  const user = await userModel.findOne({ where: { userName: username } });
 
-  if(user === null){
-    console.log("User " + username + " was not found.") 
+  if (user === null) {
+    console.log("User " + username + " was not found.");
 
     return res.status(401).json({
       failed: true,
-      errorMessage: "Incorrect Username or Password."
-    })
-  
+      errorMessage: "Incorrect Username or Password.",
+    });
   } else {
     const match = await bcrypt.compare(passRaw, user.passwordHash);
-    if(!match){
+    if (!match) {
       return res.status(401).json({
         failed: true,
-        errorMessage: "Incorrect Username or Password."
-      })
-    } 
+        errorMessage: "Incorrect Username or Password.",
+      });
+    }
   }
 
   const token = jwt.sign(
     {
-      username: user.userName, 
-      role: user.role
+      username: user.userName,
+      role: user.role,
     },
     process.env.JWT_SECRET,
-    { expiresIn: '7d'}
-    )
+    { expiresIn: "7d" },
+  );
 
-    res.cookie('token', token, {
+  res.cookie("token", token, {
     httpOnly: true,
-    path: '/',
+    path: "/",
     maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days in milliseconds
-    sameSite: 'strict',
-    secure: process.env.NODE_ENV === 'production'
-    });
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  });
 
-    return res.status(200).json({
-    success: "Successfully logged in."
-    });
-}
+  return res.status(200).json({
+    success: "Successfully logged in.",
+  });
+};
