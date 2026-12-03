@@ -9,7 +9,10 @@ const db = require("./util/db")
 
 const app = express();
 
-app.use(cors())
+app.use(cors({
+  origin: "http://localhost:5173", // Replace with whatever port your React app runs on!
+  credentials: true
+}))
 app.use(express.json())
 
 app.use("/api_v1", api)
@@ -22,6 +25,12 @@ async function ConnectDB(){
     await db.sync();
 
     console.log("\nSuccessfully Connected to the Database!");
+
+
+    // Development ONLY ---
+    // await db.sync({ alter: true });
+    // -------------------------
+    
     app.listen(3000)
 
     console.log("-----------------------------------")

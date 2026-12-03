@@ -8,6 +8,7 @@ import { Button } from "./button";
 import NavbarLinks from "./navbarLinks";
 
 export default function Navbar(){
+
   return (
     <nav className="bg-gray-800 p-5 flex flex-row justify-between items-center">
       <Typography variant="h1" isBold>Snip Snips Quotes</Typography>
@@ -17,9 +18,7 @@ export default function Navbar(){
         <NavbarLinks href="/" icon={<Book/>}>All Quotes</NavbarLinks>
         <NavbarLinks href="/" icon={<Award/>}>Leaderboards</NavbarLinks>
         <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
-        <NavbarLinks href="/" icon={<LockOpen/>}>Log in</NavbarLinks>
-      
-
+        <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
       </div>
 
       <div className="sm:hidden flex">
@@ -31,7 +30,7 @@ export default function Navbar(){
             <NavbarLinks href="/" icon={<Book/>}>All Quotes</NavbarLinks>
             <NavbarLinks href="/" icon={<Award/>}>Leaderboards</NavbarLinks>
             <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
-            <NavbarLinks href="/" icon={<LockOpen/>}>Log in</NavbarLinks>
+            <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
           </PopoverContent>
         </Popover>
       </div>

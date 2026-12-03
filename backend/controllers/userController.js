@@ -1,5 +1,6 @@
 const bcrypt = require("bcryptjs")
 const userModel = require("../models/user")
+const jwt = require("jsonwebtoken")
 
 const { validationResult } = require('express-validator');
 
@@ -14,7 +15,7 @@ exports.postCreateUser = async (req, res, next) => {
   }
     try{
         const pass = req.body.password
-        const name = req.body.username.trim()
+        const name = req.body.username
 
         if(name.length > 20){
           console.log(`Name is too long: ${name} (Length: ${name.length})`)
@@ -34,7 +35,8 @@ exports.postCreateUser = async (req, res, next) => {
           const salted = await bcrypt.hash(pass, 10)
           const user = await userModel.create({
               userName: name,
-              passwordHash: salted
+              passwordHash: salted, 
+              role: 'unverified'
           })
           user.save();
           res.status(201).json({
@@ -57,4 +59,52 @@ exports.postCreateUser = async (req, res, next) => {
         })
     }
     
+}
+
+exports.postLoginUser = async (req, res, next) => {
+  const username = req.body.username;
+  const passRaw = req.body.password;
+
+  console.log(username);
+
+  const user = await userModel.findOne({where: { userName: username }});
+
+  if(user === null){
+    console.log("User " + username + " was not found.") 
+
+    return res.status(401).json({
+      failed: true,
+      errorMessage: "Incorrect Username or Password."
+    })
+  
+  } else {
+    const match = await bcrypt.compare(passRaw, user.passwordHash);
+    if(!match){
+      return res.status(401).json({
+        failed: true,
+        errorMessage: "Incorrect Username or Password."
+      })
+    } 
+  }
+
+  const token = jwt.sign(
+    {
+      username: user.userName, 
+      role: user.role
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d'}
+    )
+
+    res.cookie('token', token, {
+    httpOnly: true,
+    path: '/',
+    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days in milliseconds
+    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production'
+    });
+
+    return res.status(200).json({
+    success: "Successfully logged in."
+    });
 }
