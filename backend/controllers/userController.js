@@ -4,6 +4,10 @@ const jwt = require("jsonwebtoken");
 
 const { validationResult } = require("express-validator");
 
+//--------------------------------------------
+// Register User
+//--------------------------------------------
+
 exports.postCreateUser = async (req, res, next) => {
   const result = validationResult(req);
 
@@ -58,49 +62,70 @@ exports.postCreateUser = async (req, res, next) => {
   }
 };
 
+//--------------------------------------------
+// Login User (Authenticate)
+//--------------------------------------------
+
 exports.postLoginUser = async (req, res, next) => {
-  const username = req.body.username;
-  const passRaw = req.body.password;
+  const result = validationResult(req);
 
-  console.log(username);
-
-  const user = await userModel.findOne({ where: { userName: username } });
-
-  if (user === null) {
-    console.log("User " + username + " was not found.");
-
-    return res.status(401).json({
+  if (!result.isEmpty()) {
+    return res.status(400).json({
       failed: true,
-      errorMessage: "Incorrect Username or Password.",
+      errorMessage: result.array()[0].msg,
     });
-  } else {
-    const match = await bcrypt.compare(passRaw, user.passwordHash);
-    if (!match) {
-      return res.status(401).json({
-        failed: true,
-        errorMessage: "Incorrect Username or Password.",
-      });
-    }
   }
 
-  const token = jwt.sign(
-    {
-      username: user.userName,
-      role: user.role,
-    },
-    process.env.JWT_SECRET,
-    { expiresIn: "7d" },
-  );
+  try{
+    const username = req.body.username;
+      const passRaw = req.body.password;
 
-  res.cookie("token", token, {
-    httpOnly: true,
-    path: "/",
-    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days in milliseconds
-    sameSite: "strict",
-    secure: process.env.NODE_ENV === "production",
-  });
+      console.log(username);
 
-  return res.status(200).json({
-    success: "Successfully logged in.",
-  });
+      const user = await userModel.findOne({ where: { userName: username } });
+
+      if (user === null) {
+        console.log("User " + username + " was not found.");
+
+        return res.status(401).json({
+          failed: true,
+          errorMessage: "Incorrect Username or Password.",
+        });
+      } else {
+        const match = await bcrypt.compare(passRaw, user.passwordHash);
+        if (!match) {
+          return res.status(401).json({
+            failed: true,
+            errorMessage: "Incorrect Username or Password.",
+          });
+        }
+      }
+
+      const token = jwt.sign(
+        {
+          username: user.userName,
+          role: user.role,
+        },
+        process.env.JWT_SECRET,
+        { expiresIn: "7d" },
+      );
+
+      res.cookie("token", token, {
+        httpOnly: true,
+        path: "/",
+        maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days in milliseconds
+        sameSite: "strict",
+        secure: process.env.NODE_ENV === "production",
+      });
+
+      return res.status(200).json({
+        success: "Successfully logged in.",
+      });
+
+  } catch (err) {
+    res.status(500).json({
+      failed: true,
+      errorMessage: err.message,
+    });
+  }
 };
