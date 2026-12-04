@@ -80,13 +80,9 @@ exports.postLoginUser = async (req, res, next) => {
     const username = req.body.username;
       const passRaw = req.body.password;
 
-      console.log(username);
-
       const user = await userModel.findOne({ where: { userName: username } });
 
       if (user === null) {
-        console.log("User " + username + " was not found.");
-
         return res.status(401).json({
           failed: true,
           errorMessage: "Incorrect Username or Password.",

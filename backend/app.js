@@ -1,23 +1,28 @@
 const express = require("express");
 const cors = require("cors")
+const cookieParser = require("cookie-parser");
 
 const api = require("./routes/api")
 const testRoutes = require("./routes/testing")
 const userRoutes = require("./routes/users")
+const authRoutes = require("./routes/auth")
 
 const db = require("./util/db")
 
 const app = express();
 
 app.use(cors({
-  origin: "http://localhost:5173", // Replace with whatever port your React app runs on!
+  origin: "http://localhost:5173", 
   credentials: true
 }))
-app.use(express.json())
+
+app.use(express.json());
+app.use(cookieParser());  
 
 app.use("/api_v1", api)
 app.use("/api_v1/testing", testRoutes)
 app.use("/api_v1/users", userRoutes)
+app.use("/api_v1/auth", authRoutes)
 
 async function ConnectDB(){
   try{
