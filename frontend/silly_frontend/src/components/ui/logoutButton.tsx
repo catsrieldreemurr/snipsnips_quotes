@@ -12,11 +12,6 @@ export default function LogoutButton(){
     if(!res.ok){
       return console.log("Something went wrong");
     }
-
-    const json = await res.json();
-    console.log(json);
-    console.log(json.username);
-    console.log(json.role)
   }
 
   return ( 
