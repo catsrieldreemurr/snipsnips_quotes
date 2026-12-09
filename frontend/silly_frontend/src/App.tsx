@@ -6,6 +6,8 @@ import HomePage from "./pages/home.tsx";
 import LoginScreen from "./pages/login.tsx";
 import { PrivateRoute } from "./components/ui/privateRoute.tsx";
 import Dashboard from "./pages/dashboard.tsx";
+import Unauthorized from "./pages/401.tsx";
+import AdminDashboard from "./pages/adminDashboard.tsx";
 
 export default function App(){
   return (
@@ -13,10 +15,16 @@ export default function App(){
       <Route path="/" element={<HomePage/>}/>
       <Route path="/register" element={<RegisterScreen/>}/>
       <Route path="/login" element={<LoginScreen/>}/>
+
+      <Route path="/unauthorized" element={<Unauthorized/>}/>
       <Route path="*" element={<NotFound/>}/>
 
       <Route element={<PrivateRoute/>}>
         <Route path="/dashboard" element={<Dashboard/>}/>
+      </Route>
+
+      <Route element={<PrivateRoute allowedRoles={["admin"]}/>}>
+        <Route path="/admin_dashboard" element={<AdminDashboard/>}/>
       </Route>
     </Routes>
   )

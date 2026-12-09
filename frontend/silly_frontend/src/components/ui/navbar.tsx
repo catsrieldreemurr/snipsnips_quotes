@@ -3,7 +3,7 @@ import Typography from "./typography";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { useAuth } from "../../contexts/AuthContext"
 
-import { Menu, Calendar, Book, Award, KeySquare, LockOpen, LayoutDashboardIcon } from "lucide-react";
+import { Menu, Calendar, Book, Award, KeySquare, LockOpen, LayoutDashboardIcon, ShieldLockIcon } from "lucide-react";
 import { Button } from "./button";
 
 import NavbarLinks from "./navbarLinks";
@@ -25,8 +25,12 @@ export default function Navbar(){
             <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
           </div> }
 
-        { user && <div className="flex">
+        {user && <div className="flex">
             <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
+          </div>}
+
+        {user?.role.includes("admin") && <div className="flex">
+            <NavbarLinks href="/admin_dashboard" icon={<ShieldLockIcon/>}>Admin</NavbarLinks>
           </div>}
         
       </div>
@@ -39,8 +43,19 @@ export default function Navbar(){
             <NavbarLinks href="/" icon={<Calendar/>}>Quote of the Day</NavbarLinks>
             <NavbarLinks href="/" icon={<Book/>}>All Quotes</NavbarLinks>
             <NavbarLinks href="/" icon={<Award/>}>Leaderboards</NavbarLinks>
-            <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
-            <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
+
+            { !user && <div>
+                <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
+                <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
+              </div> }
+
+            {user && <div>
+                <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
+              </div>}
+
+            {user?.role.includes("admin") && <div>
+                <NavbarLinks href="/admin_dashboard" icon={<ShieldLockIcon/>}>Admin</NavbarLinks>
+              </div>}
           </PopoverContent>
         </Popover>
       </div>
