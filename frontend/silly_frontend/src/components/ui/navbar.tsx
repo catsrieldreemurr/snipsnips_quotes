@@ -1,6 +1,7 @@
 
 import Typography from "./typography";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { useAuth } from "../../contexts/AuthContext"
 
 import { Menu, Calendar, Book, Award, KeySquare, LockOpen } from "lucide-react";
 import { Button } from "./button";
@@ -8,6 +9,7 @@ import { Button } from "./button";
 import NavbarLinks from "./navbarLinks";
 
 export default function Navbar(){
+  const { user } = useAuth();
 
   return (
     <nav className="bg-gray-800 p-5 flex flex-row justify-between items-center">
@@ -17,8 +19,12 @@ export default function Navbar(){
         <NavbarLinks href="/" icon={<Calendar/>}>Quote of the Day</NavbarLinks>
         <NavbarLinks href="/" icon={<Book/>}>All Quotes</NavbarLinks>
         <NavbarLinks href="/" icon={<Award/>}>Leaderboards</NavbarLinks>
-        <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
-        <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
+        
+        { !user && <div className="flex">
+            <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
+            <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
+          </div> }
+        
       </div>
 
       <div className="sm:hidden flex">

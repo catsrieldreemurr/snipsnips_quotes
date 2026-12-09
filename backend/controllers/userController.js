@@ -116,6 +116,8 @@ exports.postLoginUser = async (req, res, next) => {
 
       return res.status(200).json({
         success: "Successfully logged in.",
+        user: user.userName,
+        role: user.role
       });
 
   } catch (err) {

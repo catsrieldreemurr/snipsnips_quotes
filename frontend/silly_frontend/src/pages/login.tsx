@@ -5,10 +5,14 @@ import ScreenContainer from "@/components/ui/screenContainer"
 import Typography from "@/components/ui/typography"
 import { useState } from "react"
 
+import { useAuth } from "../contexts/AuthContext"
+
 
 export default function LoginScreen(){
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+
+    const { login } = useAuth();
 
     const [hasFailed, setHasFailed] = useState({
       hasFailed: false,
@@ -41,6 +45,12 @@ export default function LoginScreen(){
             });
           } else {
             const data = await res.json();
+
+            login({
+              name: data.name,
+              role: data.role
+            })
+
             setHasFailed({
               hasFailed: false,
               errorMessage: data.success, 
