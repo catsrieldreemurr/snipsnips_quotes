@@ -4,3 +4,10 @@ exports.checkToken = (req, res, next) => {
     role: req.user.role
   })
 }
+
+exports.logoutUser = (req, res, next) => {
+  res.clearCookie("token");
+  res.status(200).json({
+    success: "Successfully logged out."
+  })
+};
