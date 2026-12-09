@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 
 interface SetProps{
   children?: ReactNode
@@ -10,9 +11,9 @@ interface SetProps{
 export default function NavbarLinks({children, href, icon, excludeRedirect}:SetProps){
   return (
     <div className="flex gap-2 flex-row items-center">
-      {!excludeRedirect && <a className="hover:bg-gray-500 p-3 rounded-xl" href={href}>
+      {!excludeRedirect && <Link className="hover:bg-gray-500 p-3 rounded-xl" to={href}>
         <div className="flex gap-5">{icon}{children}</div>
-      </a>}
+      </Link>}
 
       {excludeRedirect && <div className="flex gap-5 hover:bg-gray-500 p-3 rounded-xl">{icon}{children}</div>}
 

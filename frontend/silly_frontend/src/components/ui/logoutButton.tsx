@@ -12,9 +12,15 @@ export default function LogoutButton(){
     if(!res.ok){
       return console.log("Something went wrong");
     }
+
+    window.location.reload();
   }
 
-  return ( 
-    <Button onClick={CheckTokens}>Logout</Button>
+  return (
+    <div>
+      <Button onClick={CheckTokens}>Logout</Button>
+    </div> 
+    
+    
   )
 }
