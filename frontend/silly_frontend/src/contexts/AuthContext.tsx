@@ -25,6 +25,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const res = await fetch("http://localhost:3000/api_v1/auth/check", {credentials: "include"});
 
         if(!res.ok){
+          setIsLoading(false)
+          setUser(null);
           return console.log("Something went wrong");
         }
 

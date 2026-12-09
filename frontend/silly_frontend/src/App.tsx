@@ -4,6 +4,8 @@ import NotFound from "./pages/404.tsx"
 import RegisterScreen from "./pages/register.tsx"
 import HomePage from "./pages/home.tsx";
 import LoginScreen from "./pages/login.tsx";
+import { PrivateRoute } from "./components/ui/privateRoute.tsx";
+import Dashboard from "./pages/dashboard.tsx";
 
 export default function App(){
   return (
@@ -12,6 +14,10 @@ export default function App(){
       <Route path="/register" element={<RegisterScreen/>}/>
       <Route path="/login" element={<LoginScreen/>}/>
       <Route path="*" element={<NotFound/>}/>
+
+      <Route element={<PrivateRoute/>}>
+        <Route path="/dashboard" element={<Dashboard/>}/>
+      </Route>
     </Routes>
   )
 }
