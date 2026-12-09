@@ -23,16 +23,16 @@ export default function LoginScreen(){
 
     async function SubmitFunction(){
       try{
-          const res = await fetch("http://localhost:3000/api_v1/users/postLogin", {
-              method: "POST",
-              credentials: "include",
-              headers: {
-                  'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                  username: username,
-                  password: password
-              })
+        const res = await fetch("http://localhost:3000/api_v1/users/postLogin", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
           })  
         
           if(!res.ok){
@@ -47,7 +47,7 @@ export default function LoginScreen(){
             const data = await res.json();
 
             login({
-              name: data.name,
+              name: data.user,
               role: data.role
             })
 

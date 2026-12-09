@@ -78,7 +78,7 @@ exports.postLoginUser = async (req, res, next) => {
 
   try{
     const username = req.body.username;
-      const passRaw = req.body.password;
+    const passRaw = req.body.password;
 
       const user = await userModel.findOne({ where: { userName: username } });
 

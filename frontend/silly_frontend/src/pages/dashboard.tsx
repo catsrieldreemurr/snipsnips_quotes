@@ -5,6 +5,8 @@ import { useAuth } from "@/contexts/AuthContext"
 
 export default function Dashboard(){
   const { user } = useAuth();
+
+  console.log(user)
   return (
     <ScreenContainer>
       <Typography variant="h1">Hello, {user?.name}</Typography>
