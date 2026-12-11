@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 interface User {
   name: string;
-  role: string;
+  role: string[];
 }
 
 interface AuthContextType {

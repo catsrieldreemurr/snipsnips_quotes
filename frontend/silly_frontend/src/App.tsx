@@ -21,7 +21,7 @@ export default function App(){
       <Route path="/unauthorized" element={<Unauthorized/>}/>
       <Route path="*" element={<NotFound/>}/>
 
-      <Route element={<PrivateRoute/>}>
+      <Route element={<PrivateRoute allowedRoles={["member","admin"]}/>}>
         <Route path="/dashboard" element={<Dashboard/>}/>
       </Route>
 

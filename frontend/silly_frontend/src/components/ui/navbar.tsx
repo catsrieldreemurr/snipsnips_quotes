@@ -25,7 +25,7 @@ export default function Navbar(){
             <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
           </div> }
 
-        {user && <div className="flex">
+        {user?.role.includes("member") && <div className="flex">
             <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
           </div>}
 
@@ -49,7 +49,7 @@ export default function Navbar(){
                 <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
               </div> }
 
-            {user && <div>
+            {user?.role.includes("member") && <div>
                 <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
               </div>}
 
