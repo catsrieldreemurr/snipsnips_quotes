@@ -17,8 +17,10 @@ export default function NavbarLinks({children, href, icon, excludeRedirect, useF
         <div className="flex gap-5">{icon}{children}</div>
       </Link>}
 
-      {excludeRedirect && <div className={`flex gap-5 hover:bg-gray-500 p-3 rounded-xl ${useFullWidthCont} `}>{icon}{children}</div>}
+      {excludeRedirect && <div className={`flex gap-5 hover:bg-gray-500 p-3 rounded-xl *:${useFullWidthCont} `}>{icon}{children}</div>}
 
     </div>
   )
 }
+
+// test comment
