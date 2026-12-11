@@ -7,7 +7,9 @@ import LoginScreen from "./pages/login.tsx";
 import { PrivateRoute } from "./components/ui/privateRoute.tsx";
 import Dashboard from "./pages/dashboard.tsx";
 import Unauthorized from "./pages/errors/401.tsx";
-import AdminDashboard from "./pages/adminDashboard.tsx";
+import AdminDashboard from "./pages/adminPages/adminDashboard.tsx";
+import AdminUsersPage from "./pages/adminPages/adminUsers.tsx";
+import AdminQuotesPage from "./pages/adminPages/adminQuotes.tsx";
 
 export default function App(){
   return (
@@ -25,6 +27,8 @@ export default function App(){
 
       <Route element={<PrivateRoute allowedRoles={["admin"]}/>}>
         <Route path="/admin_dashboard" element={<AdminDashboard/>}/>
+        <Route path="/admin_dashboard/users" element={<AdminUsersPage/>}/>
+        <Route path="/admin_dashboard/quotes" element={<AdminQuotesPage/>}/>
       </Route>
     </Routes>
   )

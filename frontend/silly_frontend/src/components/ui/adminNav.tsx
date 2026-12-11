@@ -27,8 +27,8 @@ export default function AdminNavbar({children}:sp){
           <div className="flex flex-col text-white mt-5">
             <Typography variant="subtitle">- General</Typography>
             <NavbarLinks href="/admin_dashboard" icon={<LayoutDashboardIcon/>} useFullWidth>Admin Dashboard</NavbarLinks>
-            <NavbarLinks href="/" icon={<UserIcon/>} useFullWidth>Manage Users</NavbarLinks>
-            <NavbarLinks href="/" icon={<DatabaseCheckIcon/>} useFullWidth>Manage Quotes</NavbarLinks>
+            <NavbarLinks href="/admin_dashboard/users" icon={<UserIcon/>} useFullWidth>Manage Users</NavbarLinks>
+            <NavbarLinks href="/admin_dashboard/quotes" icon={<DatabaseCheckIcon/>} useFullWidth>Manage Quotes</NavbarLinks>
 
             <Typography variant="subtitle" style="mt-5">- Leave</Typography>
             <NavbarLinks href="/" icon={<HomeIcon/>} useFullWidth>Return Home</NavbarLinks>
