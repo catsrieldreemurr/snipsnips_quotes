@@ -3,7 +3,7 @@ import Typography from "./typography";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { useAuth } from "../../contexts/AuthContext"
 
-import { Menu, Calendar, Book, Award, KeySquare, LockOpen, LayoutDashboardIcon, ShieldLockIcon } from "lucide-react";
+import { Menu, Calendar, Book, Award, KeySquare, LockOpen, LayoutDashboardIcon, ShieldLockIcon, UserIcon } from "lucide-react";
 import { Button } from "./button";
 
 import NavbarLinks from "./navbarLinks";
@@ -24,6 +24,10 @@ export default function Navbar(){
             <NavbarLinks href="/register" icon={<KeySquare/>}>Register</NavbarLinks>
             <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
           </div> }
+
+        {user && <div className="flex">
+            <NavbarLinks href="/myAccount" icon={<UserIcon/>}>My Account</NavbarLinks>
+          </div>}
 
         {user?.role.includes("member") && <div className="flex">
             <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>

@@ -10,6 +10,7 @@ import Unauthorized from "./pages/errors/401.tsx";
 import AdminDashboard from "./pages/adminPages/adminDashboard.tsx";
 import AdminUsersPage from "./pages/adminPages/adminUsers.tsx";
 import AdminQuotesPage from "./pages/adminPages/adminQuotes.tsx";
+import MyAccountPage from "./pages/myaccount.tsx";
 
 export default function App(){
   return (
@@ -20,6 +21,10 @@ export default function App(){
 
       <Route path="/unauthorized" element={<Unauthorized/>}/>
       <Route path="*" element={<NotFound/>}/>
+
+      <Route element={<PrivateRoute/>}>
+        <Route path="/myAccount" element={<MyAccountPage/>}/>
+      </Route>
 
       <Route element={<PrivateRoute allowedRoles={["member","admin"]}/>}>
         <Route path="/dashboard" element={<Dashboard/>}/>

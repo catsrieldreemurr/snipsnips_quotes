@@ -7,11 +7,20 @@ interface TypographyProps {
     variant?: 'h1' | 'h2' | 'h3' | 'p' | 'subtitle'
     style?: string
     isDark?: boolean
+    customTextColor?: string
 }
 
-export default function Typography({ children, isBold, isCentered, variant, style , isDark}: TypographyProps) {
-    const variableStyles = `${isBold && 'font-bold'} ${isCentered && 'text-center'} ${style}`
-    const commonStyles = !isDark ? 'text-white' : 'text-black';
+export default function Typography({ children, isBold, isCentered, variant, style , isDark, customTextColor}: TypographyProps) {
+    const variableStyles = `${isBold && 'font-bold'} ${isCentered && 'text-center'}${style}`
+    
+    let commonStyles;
+    if(customTextColor === undefined || customTextColor === ""){
+      commonStyles = !isDark ? 'text-white' : 'text-black';
+    }
+    else {
+      commonStyles = customTextColor
+    }
+    
 
     switch (variant) {
         case 'h1':
