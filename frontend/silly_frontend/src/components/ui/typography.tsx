@@ -22,7 +22,7 @@ export default function Typography({ children, isBold, isCentered, variant, styl
         case 'p':
             return <p className={`${commonStyles} ${variableStyles} text-sm sm:text-md`}>{children}</p>
         case 'subtitle':
-            return <p className={`${commonStyles} ${variableStyles} text-sm text-gray-700`}>{children}</p>
+            return <p className={`${variableStyles} text-md text-gray-400`}>{children}</p>
         default:
             return <p className={`${commonStyles} ${variableStyles}`}>{children}</p>
     }
