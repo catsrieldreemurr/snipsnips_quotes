@@ -1,12 +1,12 @@
 import { Route, Routes } from "react-router";
 
-import NotFound from "./pages/404.tsx"
+import NotFound from "./pages/errors/404.tsx"
 import RegisterScreen from "./pages/register.tsx"
 import HomePage from "./pages/home.tsx";
 import LoginScreen from "./pages/login.tsx";
 import { PrivateRoute } from "./components/ui/privateRoute.tsx";
 import Dashboard from "./pages/dashboard.tsx";
-import Unauthorized from "./pages/401.tsx";
+import Unauthorized from "./pages/errors/401.tsx";
 import AdminDashboard from "./pages/adminDashboard.tsx";
 
 export default function App(){
