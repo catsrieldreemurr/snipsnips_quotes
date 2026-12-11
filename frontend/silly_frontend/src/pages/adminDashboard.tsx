@@ -3,6 +3,7 @@ import ScreenContainer from "@/components/ui/screenContainer";
 import { Separator } from "@/components/ui/separator";
 import Typography from "@/components/ui/typography";
 import { useAuth } from "@/contexts/AuthContext";
+import GetGreetingMessage from "@/functions/getGreetingMessage";
 import { DatabaseCheckIcon, HomeIcon, UserIcon } from "lucide-react";
 
 export default function AdminDashboard(){
@@ -13,8 +14,8 @@ export default function AdminDashboard(){
       <div className="grid sm:grid-cols-5 w-full sm:h-screen grid-cols-1">
         
         <div className="w-full bg-slate-700 p-5">
-          <Typography variant="h1" isBold>Snip Snip Quotes</Typography>
-          <Typography variant="subtitle" style="pt-5 pb-5">Hello, {user?.name[0].toUpperCase()}{user?.name.substring(1, user?.name.length)}</Typography>
+          <Typography variant="h1" isBold>Snip Snips Quotes</Typography>
+          <Typography variant="subtitle" style="pt-5 pb-5">{GetGreetingMessage()} {user?.name[0].toUpperCase()}{user?.name.substring(1, user?.name.length)}.</Typography>
 
           <Separator/>
 
