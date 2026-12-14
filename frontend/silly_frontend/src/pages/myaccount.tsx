@@ -69,7 +69,7 @@ export default function MyAccountPage(){
                   setPasswordState(e.target.value)
                 }}></Input>
                 
-                <Button onClick={SendDeleteRequest}>Submit</Button>
+                <Button onClick={SendDeleteRequest} className={"mt-5"}>Submit</Button>
             </form>
           </DialogContent>
         </Dialog>
