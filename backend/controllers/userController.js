@@ -127,3 +127,50 @@ exports.postLoginUser = async (req, res, next) => {
     });
   }
 };
+
+
+//--------------------------------------------
+// Delete User
+//--------------------------------------------
+
+exports.deleteUser = async (req, res, next) => {
+  const result = validationResult(req);
+
+  if (!result.isEmpty()) {
+    return res.status(400).json({
+      failed: true,
+      errorMessage: result.array()[0].msg,
+    });
+  }
+
+  console.log(req.body);
+  console.log(req.user)
+
+  if(req.user.username !== req.body.username){
+    return res.status(400).json({
+      failed: true,
+      errorMessage: err.message,
+    });
+  }
+
+  const userSQL = await userModel.findOne({where: {userName: req.body.username}});
+
+  const userName = userSQL.userName;
+  const matches = await bcrypt.compare(req.body.password, userSQL.passwordHash)
+
+  if(!matches){
+    return res.status(401).json({
+      failed: true,
+      errorMessage: "Incorrect Username or Password.",     
+    })
+  }
+
+  userSQL.destroy();
+  console.log("User " + req.body.username + " Has been successfully deleted.");
+
+  res.status(200).json({
+    success: "User " + req.body.username + " Has been successfully deleted."
+  })
+
+
+}

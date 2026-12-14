@@ -6,10 +6,31 @@ import LogoutButton from "@/components/ui/logoutButton";
 import ScreenContainer from "@/components/ui/screenContainer";
 import Typography from "@/components/ui/typography";
 import { useAuth } from "@/contexts/AuthContext";
+import { useState } from "react";
 
 export default function MyAccountPage(){
   
   const { user } = useAuth(); 
+
+  async function SendDeleteRequest(){
+    const res = await fetch("http://localhost:3000/api_v1/users/delete", 
+    {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      credentials: "include",
+      body: JSON.stringify({
+        username: usernameState,
+        password: passwordState
+      })
+    }, );
+
+    if(!res.ok){
+      console.log("Something went terribly wrong my guy");
+    }
+  }
+
+  const [usernameState, setUsernameState] = useState("");
+  const [passwordState, setPasswordState] = useState("");
 
   return (
     <ScreenContainer centerContent>
@@ -39,12 +60,16 @@ export default function MyAccountPage(){
               
               <form className="text-center ">
                 <Label htmlFor="username" className="text-center">Username</Label>
-                <Input type="text" name="username" id="username" placeholder="JaneDoe123" className="mt-5"></Input>
+                <Input type="text" name="username" id="username" placeholder="JaneDoe123" className="mt-5" onChange={(e) => {
+                  setUsernameState(e.target.value)
+                }}></Input>
 
                 <Label htmlFor="password" className="mt-5">Password</Label>
-                <Input type="password" name="password" id="password" placeholder="AV3ryS4feP4ssw0rd"></Input>
+                <Input type="password" name="password" id="password" placeholder="AV3ryS4feP4ssw0rd" onChange={(e) => {
+                  setPasswordState(e.target.value)
+                }}></Input>
                 
-                <Button>Submit</Button>
+                <Button onClick={SendDeleteRequest}>Submit</Button>
             </form>
           </DialogContent>
         </Dialog>
