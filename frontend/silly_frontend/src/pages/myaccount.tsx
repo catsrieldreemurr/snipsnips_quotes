@@ -62,12 +62,18 @@ export default function MyAccountPage(){
         <Typography variant="h1" isBold>My Account</Typography>
         <Typography variant="h3">Username: {user?.name || "User"}</Typography>
         
-        <div className="border border-gray-500 p-5 m-10 flex justify-center flex-col items-center">
+        {(user?.role !== "member" && user?.role !== "admin") && (<div className="border border-gray-500 p-5 m-10 flex justify-center flex-col items-center">
           <IsVerifiedText role={user?.role}/>
           <Typography variant="subtitle">Verification only proves you are a member of the Snip Snips, and is required before you can submit or view any quotes.</Typography>
           <Typography variant="subtitle">Verification is not an automatic process, and is manually handled by Fern.</Typography>
           <Typography variant="subtitle" >Contact Fern with Account Proof to be verified.</Typography>
-        </div>
+        </div>)}
+
+        {(user?.role !== undefined && user?.role !== "unverified") && (<div className="border border-gray-500 p-5 m-10 flex justify-center flex-col items-center">
+          <IsVerifiedText role={user?.role}/>
+          <Typography variant="subtitle">You have proven you are a member of the Snip Snips, and have been verified by Fern!</Typography>
+          <Typography variant="subtitle">You should now have access to the full Quotes list, and you can now submit new Quotes.</Typography>
+        </div>)}
         
       </div>
       
