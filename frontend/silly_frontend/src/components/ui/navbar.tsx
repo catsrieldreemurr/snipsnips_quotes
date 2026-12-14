@@ -35,6 +35,7 @@ export default function Navbar(){
 
         {user?.role.includes("admin") && <div className="flex">
             <NavbarLinks href="/admin_dashboard" icon={<ShieldLockIcon/>}>Admin</NavbarLinks>
+            <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
           </div>}
         
       </div>
@@ -59,6 +60,7 @@ export default function Navbar(){
 
             {user?.role.includes("admin") && <div>
                 <NavbarLinks href="/admin_dashboard" icon={<ShieldLockIcon/>}>Admin</NavbarLinks>
+                <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
               </div>}
           </PopoverContent>
         </Popover>
