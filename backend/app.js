@@ -6,6 +6,7 @@ const api = require("./routes/api")
 const testRoutes = require("./routes/testing")
 const userRoutes = require("./routes/users")
 const authRoutes = require("./routes/auth")
+const adminRoutes = require("./routes/admin")
 
 const db = require("./util/db")
 
@@ -23,6 +24,7 @@ app.use("/api_v1", api)
 app.use("/api_v1/testing", testRoutes)
 app.use("/api_v1/users", userRoutes)
 app.use("/api_v1/auth", authRoutes)
+app.use("/api_v1/admin", adminRoutes)
 
 async function ConnectDB(){
   try{
