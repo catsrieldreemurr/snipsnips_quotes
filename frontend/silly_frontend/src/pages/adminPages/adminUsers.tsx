@@ -1,4 +1,5 @@
 import AdminNavbar from "@/components/ui/adminNav";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -20,7 +21,7 @@ interface UsersType {
 
 export default function AdminUsersPage(){
 
-    const { user } = useAuth(); 
+  const { user } = useAuth(); 
 
   const [userList, setUserList] = useState<UsersType[]>([])
   const [hasFinished, setHasFinished] = useState({
@@ -29,6 +30,12 @@ export default function AdminUsersPage(){
     errorCode: 200,
     hasFinished: false
   })
+
+  const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState(false);
+  const [deleteUserState, setDeleteUserState] = useState({
+    username: "",
+    userId: 0
+  });
 
   useEffect(() => {
     async function FetchUsers(){
@@ -163,7 +170,11 @@ export default function AdminUsersPage(){
                         PromoteUser(value.user_id)
                       }}><HammerIcon/>{value.role === "admin" ? "Demote User" : "Promote User"}</Button></DropdownMenuItem>
                       <DropdownMenuItem><Button variant={"ghost"} onClick={() => {
-                        DeleteUser(value.user_id)
+                        setDeleteUserState({
+                          username: value.userName,
+                          userId: value.user_id
+                        });
+                        setDeleteDialogIsOpen(true)
                       }}><DeleteIcon/>Delete User</Button></DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -181,6 +192,26 @@ export default function AdminUsersPage(){
       {(hasFinished.hasFinished === true && hasFinished.hasFailed) && <div className="bg-red-200 border-2 border-red-400 p-5">
         <Typography isDark>{hasFinished.errorMessage}</Typography> 
       </div>}
+
+      <AlertDialog open={deleteDialogIsOpen} onOpenChange={setDeleteDialogIsOpen}>
+        <AlertDialogTrigger render={<Button variant={"ghost"}/>}/>
+        
+        <AlertDialogContent>
+          <AlertDialogHeader>Are you sure you want to Delete {deleteUserState.username}?</AlertDialogHeader>
+          <AlertDialogDescription>This action cannot be undone, and is permanent. All quotes associated with this account will be deleted aswell.</AlertDialogDescription>
+
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={()=> {
+              setDeleteDialogIsOpen(false);
+
+              DeleteUser(deleteUserState.userId)
+            }}>Continue</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+
+        
+      </AlertDialog>
     </AdminNavbar>
   )
 }
