@@ -7,4 +7,6 @@ Router.get("/userList", isAuth, adminController.GetUserList)
 Router.post("/verifyUser", isAuth, adminController.VerifyUser)
 Router.post("/promoteUser", isAuth, adminController.PromoteUser)
 
+Router.post("/deleteUser", isAuth, adminController.deleteUser)
+
 module.exports = Router;

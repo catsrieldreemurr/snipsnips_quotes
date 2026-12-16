@@ -8,6 +8,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "@/components/ui/toast";
 import Typography from "@/components/ui/typography";
+import { useAuth } from "@/contexts/AuthContext";
 import { CheckIcon, DeleteIcon, EllipsisVerticalIcon, HammerIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -18,6 +19,9 @@ interface UsersType {
 }
 
 export default function AdminUsersPage(){
+
+    const { user } = useAuth(); 
+
   const [userList, setUserList] = useState<UsersType[]>([])
   const [hasFinished, setHasFinished] = useState({
     hasFailed: false,
@@ -80,12 +84,6 @@ export default function AdminUsersPage(){
 
     if(!res.ok){
       const data = await res.json();
-      setHasFinished({
-        hasFailed: true,
-        errorMessage: data.errorMessage, 
-        errorCode: 400,
-        hasFinished: true
-      })
 
       toast.add({
         title: "You can not perform this action.",
@@ -132,13 +130,13 @@ export default function AdminUsersPage(){
   }
 
   async function DeleteUser(userId:number){
-    AdminActions("verifyUser", userId, "Deleted User")
+    AdminActions("deleteUser", userId, "Deleted User")
   }
 
   return ( 
     <AdminNavbar>
       <Typography variant="h1" isDark isBold>User List</Typography>
-      {(hasFinished.hasFinished === true) && <Table className="mt-10">
+      {(hasFinished.hasFinished === true && hasFinished.hasFailed === false) && <Table className="mt-10">
         <TableHeader>
           <TableRow className="font-bold text-xl">
             <TableHead className="sm:p-5 sm:w-1/4">ID:</TableHead>
@@ -152,7 +150,7 @@ export default function AdminUsersPage(){
             return(
               <TableRow key={index}>
                 <TableCell className="sm:p-5 sm:w-1/4">{value.user_id}</TableCell>
-                <TableCell className="sm:p-5 sm:w-1/4">{value.userName}</TableCell>
+                <TableCell className="sm:p-5 sm:w-1/4">{`${value.userName} ${(value.userName === user?.name) ? "(You!)" : ""}`}</TableCell>
                 <TableCell className="sm:p-5 sm:w-1/4">{value.role}</TableCell>
                 <TableCell className="sm:p-5 sm:w-1/4">
                   <DropdownMenu>

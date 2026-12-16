@@ -100,3 +100,33 @@ exports.PromoteUser = async (req, res, next) => {
     }
   }
 }
+
+exports.deleteUser = async (req,res, next) => {
+const userID = req.body.userId;
+  const userRole = req.user.role
+
+  if(userRole !== "admin"){
+    res.status(401).json({
+      failed: true,
+      errorMessage: "Missing Permissions.",       
+    })
+  }  
+
+  const user = await UserModel.findOne({where: {
+    user_id: userID
+  }})
+
+  if(user.userName !== req.user.username){
+    await user.destroy()
+    user.save()
+
+    return res.status(200).json({
+      "success": "Successfully Deleted " + user.userName,
+    });
+  } else {
+    return res.status(401).json({
+      failed: true,
+      errorMessage: "You may not delete yourself. If you want to, Do it through the My Account page."      
+    })
+  }
+}
