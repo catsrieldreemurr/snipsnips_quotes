@@ -3,7 +3,7 @@ import ScreenContainer from "@/components/ui/screenContainer";
 import Typography from "@/components/ui/typography";
 import { useAuth } from "@/contexts/AuthContext"
 
-export default function Dashboard(){
+export default function SubmitPage(){
   const { user } = useAuth();
 
   console.log(user)

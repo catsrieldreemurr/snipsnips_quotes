@@ -5,7 +5,7 @@ import RegisterScreen from "./pages/register.tsx"
 import HomePage from "./pages/home.tsx";
 import LoginScreen from "./pages/login.tsx";
 import { PrivateRoute } from "./components/ui/privateRoute.tsx";
-import Dashboard from "./pages/dashboard.tsx";
+import SubmitPage from "./pages/submitPage.tsx";
 import Unauthorized from "./pages/errors/401.tsx";
 import AdminDashboard from "./pages/adminPages/adminDashboard.tsx";
 import AdminUsersPage from "./pages/adminPages/adminUsers.tsx";
@@ -27,7 +27,7 @@ export default function App(){
       </Route>
 
       <Route element={<PrivateRoute allowedRoles={["member","admin"]}/>}>
-        <Route path="/dashboard" element={<Dashboard/>}/>
+        <Route path="/submit" element={<SubmitPage/>}/>
       </Route>
 
       <Route element={<PrivateRoute allowedRoles={["admin"]}/>}>

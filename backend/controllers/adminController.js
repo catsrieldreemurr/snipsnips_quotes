@@ -102,7 +102,7 @@ exports.PromoteUser = async (req, res, next) => {
 }
 
 exports.deleteUser = async (req,res, next) => {
-const userID = req.body.userId;
+  const userID = req.body.userId;
   const userRole = req.user.role
 
   if(userRole !== "admin"){
@@ -129,4 +129,38 @@ const userID = req.body.userId;
       errorMessage: "You may not delete yourself. If you want to, Do it through the My Account page."      
     })
   }
+}
+
+exports.getLatestUser = async (req, res, next) => {
+  const userRole = req.user.role
+
+  if(userRole !== "admin"){
+    return res.status.json({
+      failed: true, 
+      errorMessage: "Missing Permissions."
+    })
+  }
+
+  try{
+    const latestUser = await UserModel.findOne({
+      order: [['createdAt', 'DESC']], 
+      attributes: [
+        "user_id", "userName", "role", "createdAt"
+      ]
+    })
+
+    console.log(latestUser)
+
+    return res.status(200).json({
+      success: "Successfully fetched latest User.", 
+      latestUser: latestUser
+    })
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({
+      failed: true,
+      errorMessage: "Something went wrong."
+    })
+  }
+
 }

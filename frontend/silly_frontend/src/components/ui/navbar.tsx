@@ -3,7 +3,7 @@ import Typography from "./typography";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { useAuth } from "../../contexts/AuthContext"
 
-import { Menu, Calendar, Book, Award, KeySquare, LockOpen, LayoutDashboardIcon, ShieldLockIcon, UserIcon } from "lucide-react";
+import { Menu, Calendar, Book, Award, KeySquare, LockOpen, ShieldLockIcon, UserIcon, SendIcon } from "lucide-react";
 import { Button } from "./button";
 
 import NavbarLinks from "./navbarLinks";
@@ -25,17 +25,17 @@ export default function Navbar(){
             <NavbarLinks href="/login" icon={<LockOpen/>}>Log in</NavbarLinks>
           </div> }
 
-        {user && <div className="flex">
-            <NavbarLinks href="/myAccount" icon={<UserIcon/>}>My Account</NavbarLinks>
-          </div>}
-
         {user?.role.includes("member") && <div className="flex">
-            <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
+            <NavbarLinks href="/submit" icon={<SendIcon/>}>Submit</NavbarLinks>
           </div>}
 
         {user?.role.includes("admin") && <div className="flex">
+            <NavbarLinks href="/submit" icon={<SendIcon/>}>Submit</NavbarLinks>
             <NavbarLinks href="/admin_dashboard" icon={<ShieldLockIcon/>}>Admin</NavbarLinks>
-            <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
+          </div>}
+        
+        {user && <div className="flex">
+            <NavbarLinks href="/myAccount" icon={<UserIcon/>}>My Account</NavbarLinks>
           </div>}
         
       </div>
@@ -55,12 +55,16 @@ export default function Navbar(){
               </div> }
 
             {user?.role.includes("member") && <div>
-                <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
+                <NavbarLinks href="/submit" icon={<SendIcon/>}>Submit</NavbarLinks>
               </div>}
 
             {user?.role.includes("admin") && <div>
+                <NavbarLinks href="/submit" icon={<SendIcon/>}>Submit</NavbarLinks>
                 <NavbarLinks href="/admin_dashboard" icon={<ShieldLockIcon/>}>Admin</NavbarLinks>
-                <NavbarLinks href="/dashboard" icon={<LayoutDashboardIcon/>}>Dashboard</NavbarLinks>
+              </div>}
+
+            {user && <div className="flex">
+                <NavbarLinks href="/myAccount" icon={<UserIcon/>}>My Account</NavbarLinks>
               </div>}
           </PopoverContent>
         </Popover>
