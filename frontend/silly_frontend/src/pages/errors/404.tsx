@@ -7,8 +7,9 @@ export default function NotFoundPage(){
       <Typography variant="h1" isBold>Error 404: Page not found.</Typography>
       <Typography>Better luck next time, you trooper.</Typography>
     
-      <a href="/">
-        <Typography style="flex gap-5"> Go home <House/></Typography>
+      <a href="/" className="flex flex-row text-white gap-5">
+        <House/>
+        <Typography>Go home</Typography>
       </a>
     </div>
     
