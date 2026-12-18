@@ -20,7 +20,7 @@ export default function SubmitPage(){
   return (
     <ScreenContainer>
       <div className="flex justify-center items-center">
-        <form className="text-center text-white w-1/10">
+        <form className="text-center text-white 2xl:w-1/10 xl:w-1/5">
           <Label htmlFor="username" className="p-5 text-center">Who is being quoted?</Label>
           <Input type="text" name="username" id="username" placeholder="Weaver's Math Professor" required={true}></Input>
 
@@ -40,7 +40,7 @@ export default function SubmitPage(){
           
           {!todaysDate && <div>
             <Label htmlFor="username" className="p-5 text-center">Set Date </Label>
-            <Input type="date" name="username" id="username" defaultValue={1000166400} required={true}></Input>
+            <Input type="date" name="username" id="username" required={true}></Input>
           </div>}
 
           <Button type="submit" className={"m-5"}>Submit</Button>
